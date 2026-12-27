@@ -1,0 +1,17 @@
+partdown 2
+part "MakerBeam Eckwuerfel 10 x 10 x 10" {
+  bought
+  designation "MakerBeam Corner Cube 10 x 10 x 10 mm"
+  material "6061-T6"
+  color "#1d1f22"
+  // Masse aus der Referenzdatei (Bauteil 100988): Durchgang 3 mm, Kopfbohrung 6 mm von drei Seiten
+  sketch plan on xy(-5) { w = rect(10, 10) - circle(d: 3) }
+  wuerfel = extrude(plan, 10)
+  sketch kopf on xy(5) { k = circle(d: 6) }
+  kopf_z = cut(kopf, depth: 8)
+  sketch quer on yz(5) { q = circle(d: 6) }
+  kopf_x = cut(quer, depth: 2.9)
+  sketch laengs on xz(5) { q = circle(d: 6) }
+  kopf_y = cut(laengs, depth: 2.9)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

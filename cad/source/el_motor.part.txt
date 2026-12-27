@@ -1,0 +1,23 @@
+partdown 2
+part "Motorplatine" {
+  bought
+  mass 20 g
+  color "#7a3b8f"
+  // Lage und Aussenmasse aus dem Referenzroboter TinyBot, Einzelteile vereinfacht
+  sketch platte_plan on xy(40.5) { platte = rect(20, 75, center: [72, 47.1], corner: 1.5) }
+  platte = extrude(platte_plan, 1.6)
+  // Motorstecker an beiden Enden, sie werden von oben gesteckt
+  sketch stecker_plan on xy(41.8) { s = rect(15.3, 9.1, center: [72.1, 14.4]) + rect(15.3, 9.2, center: [72.1, 80]) }
+  stecker = extrude(stecker_plan, 9.6)
+  sketch unten_plan on xy(36.5) { u = repeat(rect(5, 2.5), at: [[72, 30], [72, 64]]) }
+  unten = extrude(unten_plan, 4.5)
+  sketch oben_plan on xy(41.8) { o = repeat(rect(5, 2.5), at: [[72, 35], [72, 58]]) }
+  oben = extrude(oben_plan, 11.4)
+  sketch chip_plan on xy(41.8) { c = rect(12, 12, center: [72, 46.5]) }
+  chip = extrude(chip_plan, 3)
+  color stecker "#55585e"
+  color unten "#55585e"
+  color oben "#55585e"
+  color chip "#55585e"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

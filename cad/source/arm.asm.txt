@@ -1,0 +1,26 @@
+partdown 2
+assembly "Greifarm" {
+  use sockel = part("arm_sockel.part")
+  use turm = part("arm_turm.part")
+  use oberarm = part("arm_oberarm.part")
+  use oberarm_l = part("arm_oberarm.part", mirror: yz)
+  use unterarm = part("arm_unterarm.part")
+  use greifer = part("arm_greifer.part")
+  use hand = part("arm_hand.part")
+  use backe = part("arm_backe.part", copies: 2)
+  use servo = part("servo.part", copies: 5)
+  joint drehen = revolute(sockel.drehung, turm.base, same_way: true, limit: -95..185 deg, at: 0 deg)
+  joint schulter = revolute(turm.schulter, oberarm.unten, same_way: true, limit: -65..20 deg, at: -8 deg)
+  joint oberarm_naht = fixed(oberarm.mitte, oberarm_l.mitte, same_way: true)
+  joint ellbogen = revolute(oberarm.oben, unterarm.unten, same_way: true, limit: -135..0 deg, at: -100 deg)
+  joint handgelenk = revolute(unterarm.oben, greifer.unten, same_way: true, limit: -90..60 deg, at: -60 deg)
+  joint handdrehung = revolute(greifer.dreh, hand.base, same_way: true, limit: -90..90 deg, at: 0 deg)
+  // Backen laufen gegenlaeufig, 0 = zu auf 31 mm, 7 = offen auf 45 mm
+  joint greifen = prismatic(hand.rechts, backe[0].base, same_way: true, limit: -1..7, at: 7)
+  joint greifen_links = prismatic(hand.links, backe[1].base, same_way: true, follows: greifen, ratio: 1, at: 7)
+  joint s_schulter = fixed(oberarm.servo_unten, servo[0].base, same_way: true)
+  joint s_ellbogen = fixed(oberarm.servo_oben, servo[1].base, same_way: true)
+  joint s_handgelenk = fixed(greifer.gelenkservo, servo[2].base, same_way: true)
+  joint s_hand = fixed(greifer.servositz, servo[3].base, same_way: true)
+  joint s_greifer = fixed(hand.servositz, servo[4].base, same_way: true)
+}

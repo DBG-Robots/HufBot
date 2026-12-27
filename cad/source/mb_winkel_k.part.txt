@@ -1,0 +1,16 @@
+partdown 2
+part "L-Winkel, kurzer Schenkel frei" {
+  bought
+  designation "MakerBeam L-Bracket, Edelstahl 1,5 mm, 30 x 20 mm"
+  material "304 stainless"
+  color "#e3b23c"
+  // Flacher Winkel nach Herstellerangabe 30 x 20 x 1,5 mm, vier Loecher 3 mm im 10-mm-Raster. Ursprung = Eckloch, +Z zeigt vom Profil weg
+  param seite: ratio = 1 in -1..1 "Kurzer Schenkel links oder rechts"
+  sketch plan on xy { form = rect(30, 10, center: [10, 0], corner: 1.5) + rect(10, 20, center: [0, 5 * seite], corner: 1.5) - repeat(circle(d: 3), at: [[0, 0], [10, 0], [20, 0], [0, 10 * seite]]) }
+  blech = extrude(plan, 1.5)
+  // M3 x 6 Linsenkopf, in der Nut eine Vierkantmutter, am Profilende direkt im Stirngewinde
+  sketch kopf_plan on xy(1.5) { k = repeat(circle(d: 5.7) - circle(d: 2.2), at: [[0, 0], [10, 0], [20, 0]]) }
+  koepfe = extrude(kopf_plan, 1.65)
+  color koepfe "#4a4f57"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

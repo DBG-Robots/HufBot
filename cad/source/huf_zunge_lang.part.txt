@@ -1,0 +1,12 @@
+partdown 2
+part "Zunge lang" {
+  made by print(walls: 5, infill: 100)
+  material "PETG"
+  color "#1f6fd1"
+  // Nur fuer 300 x 200 laengs, statt der kurzen Zunge an dieselben vier Schrauben. Reicht 55 mm vor die Hubleiste, innen am Vorderradmotor vorbei
+  sketch zunge_plan on xy(4) { zunge = polygon([[115, 60], [93, 60], [93, -105], [101, -105], [101, -49], [115, -49]], corner: [2, 2, 2, 2, 3, 2]) }
+  zunge = extrude(zunge_plan, 4)
+  schrauben = hole(zunge.start, at: [[108.5, -40, 4], [108.5, -10, 4], [108.5, 20, 4], [108.5, 50, 4]], d: 3.3, countersink_d: 6.4)
+  frame print_bed = place(zunge.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

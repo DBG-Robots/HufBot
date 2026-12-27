@@ -1,0 +1,19 @@
+partdown 2
+part "Rolle: Kugellager 624, M4 x 16" {
+  bought
+  designation "Kugellager 624 (4 x 13 x 5) mit Linsenkopf M4 x 16 und Mutter"
+  material "1018 steel"
+  color "#d3d7dc"
+  // Lager, Schraube und Mutter als eine Gruppe. Ursprung = Anlageflaeche, der Kopf zeigt nach +Z
+  sketch lager_plan on xy(0.62) { l = circle(d: 13) }
+  lager = extrude(lager_plan, 5)
+  sketch schaft_plan on xy(-10.379999999999999) { s = circle(d: 4) }
+  schaft = extrude(schaft_plan, 16.0)
+  sketch kopf_plan on xy(5.62) { k = circle(d: 7.6) }
+  kopf = extrude(kopf_plan, 2.2)
+  sketch mutter_plan on xy(-9.92) { m = circle(d: 7) }
+  mutter = extrude(mutter_plan, 3.2)
+  color kopf "#4a4f57"
+  color mutter "#4a4f57"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

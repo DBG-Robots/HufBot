@@ -1,0 +1,17 @@
+partdown 2
+part "Standard-Servo 40 x 20" {
+  bought
+  designation "MG996R, 180 Grad, PWM"
+  mass 55 g
+  color "#565b63"
+  // Ursprung = Abtriebsachse in Hoehe der Flanschauflage, Gehaeuse zeigt nach +Z
+  sketch koerper_plan on xy(-9.5) { koerper = rect(19.7, 40.7, center: [0, -10], corner: 1) }
+  koerper = extrude(koerper_plan, 36)
+  sketch flansch_plan on xy { flansch = rect(19.7, 54.5, center: [0, -10], corner: 1) }
+  flansch = extrude(flansch_plan, 2.5)
+  loecher = hole(flansch.top, at: [[-5, 14.75], [5, 14.75], [-5, -34.75], [5, -34.75]], d: 4.2)
+  sketch abtrieb_plan on xy(-13.4) { abtrieb = circle(d: 5.9) }
+  abtrieb = extrude(abtrieb_plan, 5)
+  color abtrieb "#d9b65a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

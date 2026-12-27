@@ -1,0 +1,16 @@
+partdown 2
+part "Bodenblech, 2 mm" {
+  made by laser
+  material "5052-H32" (density: 0.00268 g/mm3, modulus: 70000 MPa, yield: 193 MPa)
+  color "#c3c8cf"
+  // Flach, keine Kante. Verschraubt die unteren Ecken der Bruecke, traegt Raspberry Pi und Akkubank.
+  // why: die zwei Streifen in die Arme schliessen deren Unterseite, damit ist der Rahmen mit 2 mm seitlich steifer als vorher mit 3 mm
+  sketch boden_plan on xy(44) {
+    voll = polygon([[161.2, 182.2], [-161.2, 182.2], [-161.2, -39], [-119.2, -39], [-119.2, 61], [-112, 61], [-112, 81], [112, 81], [112, 61], [119.2, 61], [119.2, -39], [161.2, -39]], corner: [4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 4, 4])
+    // Rahmen, Raspberry Pi, Akkubank, Lueftung, SD-Karten-Fenster, Kabel, Raster und Traegerpunkte
+    loecher = repeat(circle(d: 2.8), at: [[38.8, 110.9], [38.8, 159.9], [96.8, 110.9], [96.8, 159.9]]) + repeat(circle(d: 3.4), at: [[124, 66], [-124, 66], [124, 76], [-124, 76], [155, 66], [-155, 66], [155, 100], [-155, 100], [155, 126], [-155, 126], [145, 86], [-145, 86], [94, 86], [-94, 86], [124, 176], [-124, 176], [155, 134], [-155, 134], [155, 176], [-155, 176], [100, 176], [-100, 176], [50, 176], [-50, 176], [0, 176], [124, -30], [-124, -30], [155, -30], [-155, -30], [124, 10], [-124, 10], [155, 10], [-155, 10], [124, 40], [-124, 40], [155, 40], [-155, 40], [124, 134], [-124, 134], [-105, 107], [-105, 163], [0, 107], [0, 163], [-110, 86], [-70, 86], [-30, 86], [10, 86], [50, 86], [130, 86], [-110, 176], [-70, 176], [-30, 176], [10, 176], [90, 176], [-155, 0], [-155, 80], [-124, 0], [124, 0], [155, 0], [155, 80], [-155, 160], [155, 160], [-130, 120], [-50, 160], [-30, 160], [110, 120], [130, 120]]) + repeat(circle(d: 16), at: [[141, 20], [-141, 20], [141, 108], [-141, 108]]) + slot(from: [-90, 120], to: [-90, 150], width: 14) + slot(from: [-65, 120], to: [-65, 150], width: 14) + slot(from: [-40, 120], to: [-40, 150], width: 14) + slot(from: [-15, 120], to: [-15, 150], width: 14) + rect(17.5, 17, center: [109.25, 135.4], corner: 3)
+    form = voll - loecher
+  }
+  boden = extrude(boden_plan, 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "MakerBeam 200 mm" {
+  bought
+  designation "MakerBeam 10 x 10 mm, 200 mm, Gewinde M3 in den Stirnseiten"
+  material "6061-T6"
+  color "#d9534f"
+  // Profil Punkt fuer Punkt aus dem MakerBeam der Referenzdatei: Nut 3,0 mm, Lippe 1 mm, Kernloch 2,53 mm. Farbe zeigt die Laenge, echt sind sie schwarz
+  sketch profil on xy { p = polygon([[-5, -5], [-1.5, -5], [-1.5, -4], [-3.151, -4], [-1.151, -2], [1.151, -2], [3.151, -4], [1.5, -4], [1.5, -5], [5, -5], [5, -1.5], [4, -1.5], [4, -3.151], [2, -1.151], [2, 1.151], [4, 3.151], [4, 1.5], [5, 1.5], [5, 5], [1.5, 5], [1.5, 4], [3.151, 4], [1.151, 2], [-1.151, 2], [-3.151, 4], [-1.5, 4], [-1.5, 5], [-5, 5], [-5, 1.5], [-4, 1.5], [-4, 3.151], [-2, 1.151], [-2, -1.151], [-4, -3.151], [-4, -1.5], [-5, -1.5]]) - circle(d: 2.53) }
+  stab = extrude(profil, 200)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

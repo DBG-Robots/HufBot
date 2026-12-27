@@ -1,0 +1,12 @@
+partdown 2
+part "Akkuklappe" {
+  made by print(walls: 4, infill: 40)
+  or made by laser, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  // Schliesst das Fenster im Heckblech, zwei Raendelschrauben M3
+  sketch plan on xz(-184.9) { form = rect(229, 71, center: [-6, 91.5], corner: 4) + rect(244, 16, center: [-6, 92], corner: 4) - repeat(circle(d: 4.2), at: [[-128, 92], [116, 92]]) - repeat(slot(from: [0, 74], to: [0, 110], width: 9), at: row(from: [-102, 0], to: [90, 0], count: 9)) }
+  klappe = extrude(plan, 3, down: true)
+  frame print_bed = place(klappe.end, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

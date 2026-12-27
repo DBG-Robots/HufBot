@@ -1,0 +1,20 @@
+partdown 2
+part "Akkubank" {
+  made by print(walls: 4, infill: 40)
+  material "PETG"
+  color "#2b2d31"
+  // Akku liegt ueber den USB-Steckern des Raspberry Pi und geht nach hinten heraus. Durchgehendes Profil, steht beim Drucken auf der Vorderkante
+  sketch brett_plan on xz(-95.5) { b = rect(148.5, 4, center: [-41.5, 72.6]) }
+  brett = extrude(brett_plan, 79, down: true)
+  sketch fuss_plan on xz(-95.5) { f = polygon([[-113, 71], [-113, 46], [-100, 46], [-100, 49], [-109, 49], [-109, 71]], corner: [0, 0, 0, 0, 2, 0]) + polygon([[-8, 71], [-8, 46], [5, 46], [5, 49], [-4, 49], [-4, 71]], corner: [0, 0, 0, 0, 2, 0]) }
+  fuesse = extrude(fuss_plan, 74.5, down: true)
+  // Vorderer Anschlag, hinten sichert ein Klettband
+  sketch lippe_plan on xz(-95.5) { l = rect(136, 13, center: [-41.5, 79.5]) }
+  lippe = extrude(lippe_plan, 4, down: true)
+  sketch luft_plan on xy(80) { s = repeat(slot(from: [0, 114.5], to: [0, 155.5], width: 12), at: row(from: [-95, 0], to: [10, 0], count: 5)) }
+  luft = cut(luft_plan, depth: 10)
+  sketch loch_plan on xy(50) { l = repeat(circle(d: 3.4), at: [[-105, 107], [-105, 163], [0, 107], [0, 163]]) }
+  loch = cut(loch_plan, depth: 10)
+  frame print_bed = place(lippe.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

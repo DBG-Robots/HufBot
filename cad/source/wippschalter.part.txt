@@ -1,0 +1,17 @@
+partdown 2
+part "Kippschalter" {
+  bought
+  designation "Kippschalter, Ausschnitt 12 x 29,2, Blende 13,6 x 30,6, 3 Pole"
+  mass 8 g
+  color "#1c1d20"
+  // Blende 13,6 x 30,6, Koerper 10,35 x 25 laut Angabe. Hoehen (22 mm Tiefe plus 8 mm Fahnen) angenommen
+  sketch kragen_plan on xy { k = rect(13.6, 30.6, corner: 1.5) }
+  kragen = extrude(kragen_plan, 3)
+  sketch wippe_plan on xy(3) { w = rect(9, 22, corner: 1) }
+  wippe = extrude(wippe_plan, 5)
+  sketch body_plan on xy(-22) { b = rect(10.35, 25, corner: 0.6) }
+  body = extrude(body_plan, 22)
+  sketch fahne_plan on xy(-30) { f = repeat(rect(4.8, 0.8), at: [[0, -8], [0, 0], [0, 8]]) }
+  fahnen = extrude(fahne_plan, 8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Zungengummi lang" {
+  made by print(walls: 3, infill: 100)
+  material "TPU"
+  color "#161616"
+  // Traegt den Boxkragen. 1 mm TPU, mit doppelseitigem Klebeband auf die Zunge
+  sketch gummi_plan on xy(8) { gummi = polygon([[100.5, 59], [93.5, 59], [93.5, -104], [100.5, -104]]) }
+  gummi = extrude(gummi_plan, 1)
+  frame print_bed = place(gummi.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

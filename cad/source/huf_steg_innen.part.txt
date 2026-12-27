@@ -1,0 +1,27 @@
+partdown 2
+part "Hubservohalter mit Laufschiene" {
+  made by print(walls: 5, infill: 60)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  // Sitzt zwischen den beiden inneren Laengstraegern. Haelt den Hubservo und klemmt den 60-mm-MakerBeam, an dem die vordere Rolle laeuft
+  sketch block_plan on yz(118.4) { b = rect(32, 79.6, center: [0, 96]) }
+  block = extrude(block_plan, 10.6)
+  // why: oben und unten nur schmale Fuesse, damit die Rollenarme dazwischen auf und ab fahren
+  sketch fuss_plan on yz(118.4) { f = polygon([[-49.5, 56.2], [32, 56.2], [32, 63], [-16, 63], [-16, 66], [-49.5, 66]]) + polygon([[-49.5, 135.8], [32, 135.8], [32, 129], [-16, 129], [-16, 126], [-49.5, 126]]) }
+  fuesse = extrude(fuss_plan, 11.1)
+  // Ausschnitt fuer den Servo, eingeschraubt von der Armseite
+  sketch servo_plan on yz(131) { s = rect(20.4, 41.4, center: [0, 97]) + repeat(circle(d: 2.8), at: [[-5, 72.25], [5, 72.25], [-5, 121.75], [5, 121.75]]) }
+  servo = cut(servo_plan, depth: 15)
+  // Je Traeger zwei M3 in die Nut, dazu eine M3 ins Stirngewinde der Laufschiene
+  sketch schraub_plan on xy(140) { s = repeat(circle(d: 3.3), at: [[124, -44], [124, -27], [124, 25]]) }
+  schraub = cut(schraub_plan, depth: 90)
+  // why: diese Koepfe liegen zwischen Fuss und Traeger und muessen versenkt sein
+  sketch senk_u on xy(59.5) { s = circle(d: 5.8, center: [124, -44]) }
+  versenkt_u = cut(senk_u, depth: 5)
+  sketch senk_o on xy(140) { s = circle(d: 5.8, center: [124, -44]) }
+  versenkt_o = cut(senk_o, depth: 7.5)
+  frame print_bed = place(block.start, at: [0, 0])
+  frame welle = place(origin: [108, 0, 87], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

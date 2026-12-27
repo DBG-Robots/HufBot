@@ -1,0 +1,28 @@
+partdown 2
+part "Oberarm, eine Haelfte" {
+  made by print(walls: 5, infill: 30)
+  material "PETG"
+  color "#2b2d31"
+  param laenge: length = 190 in 100..260 "Achsabstand"
+  // Zwei gespiegelte Haelften, jede liegt beim Drucken flach auf der Wange. Drei M3 x 40 ziehen sie zusammen
+  sketch wange_plan on yz(17) {
+    wange = slot(from: [0, 0], to: [0, laenge], width: 40, end_width: 34)
+    fenster = slot(from: [0, 40], to: [0, laenge - 40], width: 12)
+    form = wange - fenster
+  }
+  wange = extrude(wange_plan, 6)
+  // Halber Steg bis zur Mitte
+  sketch steg_plan on yz(0) { steg = rect(10.4, laenge - 90, center: [13.3, laenge / 2]) }
+  steg = extrude(steg_plan, 18)
+  sketch schraub_plan on yz(18) { s = repeat(circle(d: 3.3), at: [[13.3, 55], [13.3, 95], [13.3, 135]]) }
+  schraub = cut(schraub_plan, depth: 20)
+  sketch kopf_plan on yz(24) { k = repeat(circle(d: 5.6), at: [[13.3, 55], [13.3, 95], [13.3, 135]]) }
+  kopf = cut(kopf_plan, depth: 6.7)
+  frame print_bed = place(wange.end, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mitte = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame unten = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame oben = place(origin: [0, 0, laenge], z: [1, 0, 0], x: [0, 1, 0])
+  frame servo_unten = place(origin: [23, 0, 10], z: [1, 0, 0], x: [0, 1, 0])
+  frame servo_oben = place(origin: [23, 0, laenge - 10], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Zapfen M4 mit Kugellager 624" {
+  bought
+  designation "M4-Schraube und Kugellager 4 x 13 x 5"
+  material "1018 steel"
+  color "#d3d7dc"
+  sketch zapfen_plan on yz(-5.7) { zapfen = circle(d: 4) }
+  zapfen = extrude(zapfen_plan, 12)
+  sketch lager_plan on yz(-5.4) { lager = circle(d: 13) }
+  lager = extrude(lager_plan, 5)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

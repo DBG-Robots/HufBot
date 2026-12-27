@@ -1,0 +1,11 @@
+partdown 2
+part "Distanzleiste Seite vorn" {
+  made by print(walls: 5, infill: 100)
+  material "PETG"
+  color "#2b2d31"
+  // Haelt die Haube 1.8 mm vom Rahmen ab, dort hat die Biegerundung Platz. Flach, die M3 gehen hindurch, nichts wird geklebt
+  sketch plan on yz { l = rect(148, 9.6, center: [-14.5, 51]) + rect(9.6, 24, center: [-83.7, 58.2]) - repeat(circle(d: 3.4), at: [[-70, 51], [-20, 51], [40, 51], [-84, 66]]) }
+  leiste = extrude(plan, 1.8)
+  frame print_bed = place(leiste.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 2
+part "Rollenarm" {
+  made by print(walls: 6, infill: 100)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  // Greift um den MakerBeam herum und haelt aussen die obere Rolle. Vier gleiche Teile, vorn auf den Kopf gestellt
+  param rolle: length = 27.52 in 26..29 "Abstand der Rollenachse von der Hubleiste"
+  sketch plan on xy(-6.5) { a = polygon([[0, 0], [33.6, 0], [33.6, -6.7], [6, -6.7], [6, -23.7], [0, -23.7]], corner: [0, 1.5, 1.5, 0.5, 1.5, 0]) }
+  arm = extrude(plan, 13)
+  // Bund, damit nur der Innenring des Lagers anliegt
+  sketch bund_plan on xz(-0.6) { b = circle(d: 6.5, center: [rolle, 0]) }
+  bund = extrude(bund_plan, 1)
+  // why: Langloch 1 mm, damit laesst sich die Leiste beim Zusammenbau genau gerade stellen
+  sketch loch_plan on xz(9) { l = slot(from: [rolle - 0.5, 0], to: [rolle + 0.5, 0], width: 4.2) }
+  loch = cut(loch_plan, depth: 20)
+  sketch schraub_plan on yz(20) { s = repeat(circle(d: 3.3), at: [[-19.4, 0], [-10.7, 0]]) }
+  schraub = cut(schraub_plan, depth: 30)
+  frame print_bed = place(arm.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame achse = place(origin: [rolle, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

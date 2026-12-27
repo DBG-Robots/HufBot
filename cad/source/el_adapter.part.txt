@@ -1,0 +1,23 @@
+partdown 2
+part "Adapter HAT RPi5" {
+  bought
+  mass 30 g
+  color "#2b6f8f"
+  // Lage und Aussenmasse aus dem Referenzroboter TinyBot, Einzelteile vereinfacht
+  sketch platte_plan on xy(23.7) { platte = rect(65, 56, center: [94.5, 46.9], corner: 3) - repeat(circle(d: 2.7), at: grid(center: [94.8, 47], count: [2, 2], step: [58, 49])) }
+  platte = extrude(platte_plan, 1.6)
+  sketch buchse_plan on xy(15.2) { buchse = rect(51.3, 5, center: [94.8, 22.5]) }
+  buchse = extrude(buchse_plan, 9)
+  sketch wanne_plan on xy(24.5) { stecker = rect(9.1, 38.1, center: [110.4, 47]) }
+  wanne = extrude(wanne_plan, 9.8)
+  // Buchsen zu den Motorplatinen
+  sketch turm_plan on xy(24.5) { t = repeat(rect(5, 2.5), at: [[72, 30], [72, 64], [95, 30], [95, 64]]) }
+  turm = extrude(turm_plan, 11.9)
+  sketch pico_plan on xy(25) { p = rect(6.5, 15, center: [123.25, 61.2]) + rect(6.5, 15, center: [123.25, 32.7]) }
+  pico = extrude(pico_plan, 2.4)
+  color buchse "#55585e"
+  color wanne "#55585e"
+  color turm "#55585e"
+  color pico "#e8e4d4"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "Referenzbox 20 x 15 x 12" {
+  bought
+  designation "Eurobehaelter 200 x 150 x 120"
+  // rough: Volumen der CAD-Datei EB20x15x12 mal Dichte von PP, eine echte Box kann schwerer sein
+  mass 150 g
+  color "#9a9fc4"
+  param breite: length = 198.8 in 180..300 "Breite"
+  param laenge: length = 149 in 140..310 "Laenge"
+  param hoehe: length = 120 in 100..200 "Hoehe"
+  // Fuss ist je Seite 8,5 mm zurueckgesetzt und 10 mm hoch, wie in der CAD-Datei gemessen
+  sketch fuss_plan on xy { fuss = rect(breite - 17.4, laenge - 16.4, corner: 8) }
+  fuss = extrude(fuss_plan, 12)
+  sketch wand_plan on xy(10) { wand = rect(breite, laenge, corner: 14) }
+  wand = extrude(wand_plan, hoehe - 10)
+  // why: glatte Felder statt der Rippen; der hohle Kragen darunter ist hier voll
+  sketch feld_plan on xy(36) { feld = rect(breite + 20, laenge + 20) - rect(breite - 13, laenge - 13, corner: 9) }
+  feld = cut(feld_plan, depth: hoehe - 56, from: 56 - hoehe)
+  innen = shell(open: wand.top, wall: 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

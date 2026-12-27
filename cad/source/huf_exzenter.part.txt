@@ -1,0 +1,17 @@
+partdown 2
+part "Exzenter" {
+  made by print(walls: 6, infill: 100)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#1f6fd1"
+  param hub_radius: length = 13 in 12..14 "Exzentrizitaet"
+  // why: keine gedruckte Verzahnung, der Hebel schraubt mit drei M3 auf das Metallhorn. Bei 0 Grad zeigt er nach hinten
+  sketch hebel_plan on yz(108.6) { hebel = circle(d: 25.6) + slot(from: [0, 0], to: [hub_radius, 0], width: 12.6) - repeat(circle(d: 3.2), at: [[-7, 0], [0, 7], [0, -7]]) - circle(d: 4.05, center: [hub_radius, 0]) }
+  hebel = extrude(hebel_plan, 5.7)
+  // Platz fuer den Kopf der Servo-Mittelschraube
+  sketch kopf_plan on yz(114.3) { kopf = circle(d: 5.8) }
+  kopf = cut(kopf_plan, depth: 2.3)
+  frame print_bed = place(hebel.start, at: [0, 0])
+  frame achse = place(origin: [108, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame zapfen_mitte = place(origin: [108, hub_radius, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

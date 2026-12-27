@@ -1,0 +1,20 @@
+partdown 2
+part "Greifer mit Handkamera" {
+  made by print(walls: 4, infill: 30)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  sketch teller_plan on xy { teller = rect(66, 38, corner: 6) }
+  teller = extrude(teller_plan, 12)
+  // Fuehrungsnut fuer die zwei Backen
+  sketch nut_plan on xy(12) { nut = rect(70, 14) }
+  nut = cut(nut_plan, depth: 6)
+  // Kamera blickt auf die Greifstelle
+  sketch kamera_plan on xy(0) { kamera = rect(26, 15, center: [0, -26.5]) }
+  kamera = extrude(kamera_plan, 24)
+  frame print_bed = place(teller.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servositz = place(origin: [0, 32, 2], z: [0, 0, 1], x: [0, 1, 0])
+  frame rechts = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame links = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+}

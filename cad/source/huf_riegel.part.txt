@@ -1,0 +1,30 @@
+partdown 2
+part "Riegel" {
+  made by print(walls: 6, infill: 60)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#1f6fd1"
+  // Ein Teil, gerade auf dem Metallhorn des Servos. Gezeichnet in geschlossener Lage
+  param spitze: length = 82 in 80..86 "Abstand der Spitze von der Mitte"
+  // why: Arm liegt in der Tasche zwischen Rahmen und Einfuehrnase, der Zug geht dort hinein und nicht in den Servo
+  sketch arm_plan on xz(99.9) { arm = rect(127 - spitze, 20, center: [(127 + spitze) / 2, 122]) }
+  arm = extrude(arm_plan, 13.5)
+  // why: die Nabe reicht unter dem Quertraeger durch bis zum Servohorn
+  sketch nabe_plan on xz(93.9) { nabe = circle(r: 13.9, center: [139.5, 122]) }
+  nabe = extrude(nabe_plan, 19.5)
+  sketch hals_plan on xz(99.9) { hals = rect(14, 20, center: [132.5, 122]) }
+  hals = extrude(hals_plan, 13.5)
+  // why: der Zahn reicht bis kurz vor die Box und endet bei x = 101, damit er beim Oeffnen am Rahmen vorbeikommt
+  sketch zahn_plan on xz(76.4) { zahn = rect(101 - spitze, 22, center: [(101 + spitze) / 2, 125], corner: [2, 0, 5, 2]) }
+  zahn = extrude(zahn_plan, 37)
+  // why: Platz fuer die Rundung unten in der Tasche
+  fase = chamfer(edges(arm.front, arm.bottom), 4)
+  // Sitz fuer das Metallhorn. Erst das Horn auf den Servo schrauben, dann den Riegel mit vier M3 x 20 Senkkopf auf das Horn
+  sketch horn_plan on xz(96.5) { sitz = circle(d: 20.4, center: [139.5, 122]) }
+  sitz = cut(horn_plan, depth: 5)
+  sketch kopf_plan on xz(99.7) { k = circle(d: 7.4, center: [139.5, 122]) }
+  hornkopf = cut(kopf_plan, depth: 5)
+  loecher = hole(nabe.end, at: [[146.5, -113.4, 122], [132.5, -113.4, 122], [139.5, -113.4, 129], [139.5, -113.4, 115]], d: 3.3, countersink_d: 6.2)
+  frame achse = place(origin: [139.5, -96.3, 122], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(nabe.end, at: [0, 0])
+}

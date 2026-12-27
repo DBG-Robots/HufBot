@@ -1,0 +1,21 @@
+partdown 2
+part "Not-Aus" {
+  bought
+  designation "Not-Halt-Taster 19 mm, rastender Pilz, 2 Loetfahnen"
+  mass 30 g
+  color "#d4201c"
+  // Kompakte 19-mm-Bauform, Masse angenommen: Ring 24, Pilz 30, Gewinde 18,7, 36 mm unter der Platte samt Loetfahnen
+  sketch ring_plan on xy { r = circle(d: 24) }
+  ring = extrude(ring_plan, 3)
+  sketch schaft_plan on xy(3) { s = circle(d: 18) }
+  schaft = extrude(schaft_plan, 9)
+  sketch pilz_plan on xy(12) { p = circle(d: 30) }
+  pilz = extrude(pilz_plan, 10)
+  pilz_rand = fillet(edges(pilz.top, pilz.sides), 4)
+  sketch gewinde_plan on xy(-30) { g = circle(d: 18.7) }
+  gewinde = extrude(gewinde_plan, 30)
+  sketch fahnen_plan on xy(-36) { f = repeat(rect(1, 4), at: [[-4, 0], [4, 0]]) }
+  fahnen = extrude(fahnen_plan, 6)
+  color gewinde "#2b2d31"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

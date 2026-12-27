@@ -1,0 +1,23 @@
+partdown 2
+part "Getriebemotor JGA25-371 mit Encoder" {
+  bought
+  designation "JGA25-371, 12 V, 110 1/min"
+  mass 110 g
+  color "#a7adb5"
+  // Laengen aus der Motordatei des Referenzroboters: 65,5 mm Gehaeuse, 9,5 mm Welle. Ursprung = Radmitte, +X nach aussen
+  sketch motor_plan on yz(-86.5) { motor = circle(d: 25) }
+  motor = extrude(motor_plan, 65.5)
+  sketch bund_plan on yz(-21) { b = circle(d: 7) }
+  bund = extrude(bund_plan, 2.5)
+  sketch welle_plan on yz(-18.5) { welle = circle(d: 4) }
+  welle = extrude(welle_plan, 9.6)
+  // Nabe klemmt auf der Motorwelle und sitzt im Rad
+  sketch nabe_plan on yz(-17.4) { nabe = circle(d: 11.6) - circle(d: 4) }
+  nabe = extrude(nabe_plan, 12)
+  // Stecker des Encoders zeigt nach hinten
+  sketch encoder_plan on yz(-85) { stecker = rect(14, 12, center: [13, 0]) }
+  encoder = extrude(encoder_plan, 8)
+  color nabe "#d9b65a"
+  color encoder "#3f6fb0"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

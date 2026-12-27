@@ -1,0 +1,15 @@
+partdown 2
+part "Greiferbacke" {
+  made by print(walls: 5, infill: 60)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#1f6fd1"
+  // Gezeichnet geschlossen auf 31 mm. Faehrt je Seite 7 mm auf
+  // rough: der Antrieb aus Servoritzel und zwei Zahnstangen ist noch nicht ausgearbeitet
+  sketch fuss_plan on xy(6.2) { fuss = rect(18.8, 13.4, center: [15.1, 0]) }
+  fuss = extrude(fuss_plan, 6)
+  sketch backe_plan on xy(12) { backe = rect(9, 24, center: [20, 0], corner: 0) }
+  backe = extrude(backe_plan, 54)
+  frame print_bed = place(backe.right, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Distanzplaettchen Heck" {
+  made by print(walls: 5, infill: 100)
+  material "PETG"
+  color "#2b2d31"
+  // Haelt die Haube 1.8 mm vom Rahmen ab, dort hat die Biegerundung Platz. Flach, die M3 gehen hindurch, nichts wird geklebt
+  sketch plan on xz { l = rect(9.6, 9.6) - repeat(circle(d: 3.4), at: [[0, 0]]) }
+  leiste = extrude(plan, 1.8, down: true)
+  frame print_bed = place(leiste.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

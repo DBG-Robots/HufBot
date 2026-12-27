@@ -1,0 +1,11 @@
+partdown 2
+part "Motorgummi hinten" {
+  made by print(walls: 3, infill: 100)
+  material "TPU"
+  color "#161616"
+  // Liegt zwischen Getriebe und Bodenblech, der Halter zieht den Motor dagegen. Koordinaten wie im Motorhalter hinten
+  sketch g_plan on xy(12.5) { g = rect(20, 8, center: [-34, 0], corner: 2) }
+  gummi = extrude(g_plan, 1.5)
+  frame print_bed = place(gummi.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

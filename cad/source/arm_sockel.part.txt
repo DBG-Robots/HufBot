@@ -1,0 +1,23 @@
+partdown 2
+part "Armsockel" {
+  made by print(walls: 4, infill: 20)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  sketch fuss_plan on xy { fuss = circle(d: 92) }
+  fuss = extrude(fuss_plan, 26)
+  kante = fillet(edges(fuss.top, fuss.sides), 4)
+  // why: Senkung 16 tief, damit M3 x 25 reicht und 3 mm in die Nut greift
+  sketch durch_plan on xy(26) { d = repeat(circle(d: 3.4), at: [[26.87, 27], [-26.87, 27], [26.87, -11], [-26.87, -11]]) }
+  durch = cut(durch_plan, depth: 27)
+  sketch kopf_plan on xy(26) { k = repeat(circle(d: 6.5), at: [[26.87, 27], [-26.87, 27], [26.87, -11], [-26.87, -11]]) }
+  kopf = cut(kopf_plan, depth: 16)
+  sketch nut_plan on xy(8) { n = circle(d: 24) + rect(12, 48, center: [0, -24]) }
+  nut = cut(nut_plan, depth: 8)
+  // why: Tasche fuer den Kopf der Rahmenschraube dahinter, im Deck muss nichts gesenkt werden
+  sketch tk_plan on xy(2) { t = circle(d: 6.8, center: [0, -37]) }
+  tasche = cut(tk_plan, depth: 2)
+  frame print_bed = place(fuss.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame drehung = place(origin: [0, 0, 26], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Zunge" {
+  made by print(walls: 5, infill: 100)
+  material "PETG"
+  color "#1f6fd1"
+  // Greift unter den Boxkragen. Flach gedruckt, die Schichten liegen in Biegerichtung. Bei anderer Box tauscht man nur dieses Teil
+  param zunge_dicke: length = 4 in 4..5 "Dicke der Zunge"
+  // why: 4 mm Bodenfreiheit bleiben auch bei 1 mm Durchhang noch 3 mm
+  param boden: length = 4 in 2..5 "Bodenfreiheit unten"
+  // why: Boxfuss steht bei x = 90,7, Boxkragen bei 99,4; so greift die Zunge 6,4 mm unter den Kragen
+  sketch zunge_plan on xy(boden) { zunge = polygon([[115, 60], [93, 60], [93, -30], [100, -49], [115, -49]], corner: [2, 2, 6, 2, 2]) }
+  zunge = extrude(zunge_plan, zunge_dicke)
+  schrauben = hole(zunge.start, at: [[108.5, -40, boden], [108.5, -10, boden], [108.5, 20, boden], [108.5, 50, boden]], d: 3.3, countersink_d: 6.4)
+  frame print_bed = place(zunge.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

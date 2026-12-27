@@ -1,0 +1,11 @@
+partdown 2
+part "Rippe aussen" {
+  made by print(walls: 5, infill: 100)
+  material "PETG"
+  color "#2b2d31"
+  // Fuellt die Luft zwischen Einfuehrnase und Pfosten und zentriert die Nase zwischen den Quertraegern. Eigenes Teil, damit die Nase ohne Stuetzen druckt
+  sketch plan on xz(89.1) { r = rect(9.6, 48, center: [155, 81.2]) - repeat(circle(d: 3.4), at: [[155, 64], [155, 97]]) }
+  rippe = extrude(plan, 10)
+  frame print_bed = place(rippe.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

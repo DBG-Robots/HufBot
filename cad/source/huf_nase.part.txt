@@ -1,0 +1,26 @@
+partdown 2
+part "Einfuehrnase mit Riegelanschlag" {
+  made by print(walls: 6, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  material "PETG"
+  color "#1f6fd1"
+  // Trichter: am Mund 19 mm Spiel je Seite, am Ende noch 1,9 mm
+  sketch plan on xy(15) {
+    form = polygon([[101.3, -99.1], [101.3, -105], [118.3, -140], [160, -140], [164, -136], [164, -99.1]], corner: [0, 6, 4, 0, 0, 0])
+  }
+  nase = extrude(plan, 134)
+  // Tasche fuer den Riegel, oben offen. why: der Boden traegt den geschlossenen Riegel, die Vorderwand nimmt den Zug auf
+  sketch tasche_plan on xz(113.6) { tasche = polygon([[95, 155], [95, 111.9], [124.5, 111.9], [127.5, 106], [155.5, 106], [155.5, 155]], corner: [0, 0, 0, 3, 3, 0]) }
+  tasche = cut(tasche_plan, depth: 20)
+  // why: ohne diese Schraege reissen hier zuerst die Schichten
+  sketch keil_plan on yz(113) { keil = polygon([[-115, 110], [-115, 115.4], [-113.6, 115.4], [-110.1, 111.9], [-110.1, 110]]) }
+  keil = extrude(keil_plan, 11.5)
+  // Fuenf M3 in die vorderen Nuten der beiden Pfosten, zwei in den unteren Quertraeger
+  sketch schraub_plan on xz(154) { s = repeat(circle(d: 3.3), at: [[124, 64], [124, 80], [124, 97], [155, 64], [155, 97], [130, 51], [149, 51]]) }
+  schraub = cut(schraub_plan, depth: 70)
+  sketch kopf_plan on xz(154) { k = repeat(circle(d: 7), at: [[124, 64], [124, 80], [124, 97], [155, 64], [155, 97], [130, 51], [149, 51]]) }
+  kopf = cut(kopf_plan, depth: 44)
+  // why: liegend gedruckt, damit der Riegelzug die Schichten nicht auseinanderzieht
+  frame print_bed = place(nase.right, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

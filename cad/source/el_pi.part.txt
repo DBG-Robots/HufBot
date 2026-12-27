@@ -1,0 +1,25 @@
+partdown 2
+part "Raspberry Pi 5" {
+  bought
+  mass 50 g
+  color "#2f7d4f"
+  // Lage und Aussenmasse aus dem Referenzroboter TinyBot, Einzelteile vereinfacht
+  sketch platte_plan on xy(11.3) { platte = rect(85, 56, center: [84, 47], corner: 3) - repeat(circle(d: 2.7), at: grid(center: [94.8, 47], count: [2, 2], step: [58, 49])) }
+  platte = extrude(platte_plan, 1.4)
+  // USB und Ethernet zeigen nach links, dort bleibt Platz fuer Stecker
+  sketch usb_plan on xy(11.5) { usb = rect(17.5, 15.8, center: [47.75, 45.9]) + rect(17.5, 15.7, center: [47.75, 28]) }
+  usb = extrude(usb_plan, 17.6)
+  sketch lan_plan on xy(12) { lan = rect(21, 16, center: [49.5, 64.5]) }
+  lan = extrude(lan_plan, 13.5)
+  sketch usbc_plan on xy(12) { usbc = rect(8.7, 7.3, center: [116, 72.6]) + rect(7, 7.5, center: [101, 72]) + rect(7, 7.5, center: [87.5, 72]) }
+  usbc = extrude(usbc_plan, 3.9)
+  sketch stift_plan on xy(12.5) { stifte = rect(50.8, 5, center: [94.8, 22.5]) }
+  stifte = extrude(stift_plan, 2.6)
+  sketch bolzen_plan on xy(6.3) { bolzen = repeat(circle(d: 5.6) - circle(d: 2.6), at: grid(center: [94.8, 47], count: [2, 2], step: [58, 49])) }
+  bolzen = extrude(bolzen_plan, 5.01)
+  color usb "#b9bec6"
+  color lan "#b9bec6"
+  color bolzen "#d9b65a"
+  color stifte "#5a5e65"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

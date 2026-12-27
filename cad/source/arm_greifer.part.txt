@@ -1,0 +1,19 @@
+partdown 2
+part "Handgelenk" {
+  made by print(walls: 5, infill: 40)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  // Gabel um den Unterarm, darin sitzt der Servo der Handdrehung
+  sketch gabel_plan on yz(17) { gabel = polygon([[-16, -6.63], [-6.63, -16], [6.63, -16], [16, -6.63], [16, 52.63], [6.63, 62], [-6.63, 62], [-16, 52.63]]) }
+  gabel = extrude(gabel_plan, 6)
+  gabel_links = mirror(gabel, across: yz)
+  sketch steg_plan on xy(24) { steg = rect(40, 32) }
+  steg = extrude(steg_plan, 4)
+  frame print_bed = place(steg.front, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame unten = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame dreh = place(origin: [0, 0, 64], z: [0, 0, 1], x: [1, 0, 0])
+  frame servositz = place(origin: [0, 0, 28], z: [0, 0, 1], x: [1, 0, 0])
+  frame gelenkservo = place(origin: [23, 0, 10], z: [1, 0, 0], x: [0, 1, 0])
+}

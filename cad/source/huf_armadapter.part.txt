@@ -1,0 +1,20 @@
+partdown 2
+part "Armadapter SO-101" {
+  made by print(walls: 5, infill: 60)
+  material "PETG"
+  color "#2b2d31"
+  // Nur statt des eigenen Armsockels. Traegt einen SO-101 ueber den vier Eckwuerfeln, M4-Muttern liegen von unten in den Taschen
+  // Lochbild aus Base_SO101.step des offiziellen Repos: vorn 63,5 breit, hinten 55,6, Reihenabstand 69,8. Langloecher, damit beide Richtungen passen
+  sketch plan on xy { p = rect(80, 83, center: [0, 130.5], corner: 6) - circle(d: 24, center: [0, 139]) }
+  platte = extrude(plan, 8)
+  sketch m3_plan on xy(8) { m = repeat(circle(d: 3.4), at: [[26.87, 112], [-26.87, 112], [26.87, 150], [-26.87, 150]]) }
+  m3 = cut(m3_plan, depth: 9)
+  sketch m3k_plan on xy(8) { k = repeat(circle(d: 6.5), at: [[26.87, 112], [-26.87, 112], [26.87, 150], [-26.87, 150]]) }
+  m3kopf = cut(m3k_plan, depth: 3.2)
+  sketch m4_plan on xy(8) { l = slot(from: [27.8, 95.1], to: [31.75, 95.1], width: 4.5) + slot(from: [-27.8, 95.1], to: [-31.75, 95.1], width: 4.5) + slot(from: [27.8, 164.9], to: [31.75, 164.9], width: 4.5) + slot(from: [-27.8, 164.9], to: [-31.75, 164.9], width: 4.5) }
+  m4 = cut(m4_plan, depth: 9)
+  sketch mu_plan on xy(3.5) { t = slot(from: [27.8, 95.1], to: [31.75, 95.1], width: 7.3) + slot(from: [-27.8, 95.1], to: [-31.75, 95.1], width: 7.3) + slot(from: [27.8, 164.9], to: [31.75, 164.9], width: 7.3) + slot(from: [-27.8, 164.9], to: [-31.75, 164.9], width: 7.3) }
+  muttern = cut(mu_plan, depth: 3.5)
+  frame print_bed = place(platte.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

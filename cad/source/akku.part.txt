@@ -1,0 +1,10 @@
+partdown 2
+part "Akku 145,6 x 36,4 x 67,5" {
+  bought
+  mass 900 g
+  color "#3f6fb0"
+  // Aussenmass eurer Akku-Datei
+  sketch plan on xy { block = rect(145.6, 36.4, corner: 8) }
+  block = extrude(plan, 67.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

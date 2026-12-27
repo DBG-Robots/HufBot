@@ -1,0 +1,11 @@
+partdown 2
+part "Metallhorn fuer Servo" {
+  bought
+  designation "Servohorn Aluminium, 25 Zaehne, rund 20 mm"
+  material "6061-T6"
+  color "#c8ccd2"
+  // rough: Scheibe mit 14 mm Lochkreis angenommen, am gekauften Horn nachmessen
+  sketch plan on xy(-14.7) { s = circle(d: 20) - circle(d: 6) - repeat(circle(d: 2.6), at: [[7, 0], [-7, 0], [0, 7], [0, -7]]) }
+  scheibe = extrude(plan, 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

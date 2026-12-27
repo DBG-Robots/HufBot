@@ -1,0 +1,30 @@
+partdown 2
+part "Motorhalter hinten" {
+  made by print(walls: 5, infill: 60)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  // Schraubt ohne Platte durch das Bodenblech in vier Punkte des Rahmens. Der Motor klemmt mit 1,5 mm Gummi gegen das Blech. Ursprung = Radmitte
+  let auflage = 14
+  sketch schale_plan on yz(-70) { form = rect(33.4, 29.5, center: [0, -2.25], corner: [8, 8, 0, 0]) - circle(d: 25.3) - rect(25.3, 14, center: [0, 7]) }
+  schale = extrude(schale_plan, 45)
+  sketch flansch_plan on yz(-70) { f = rect(11.8, auflage - 4, center: [-22.6, (auflage + 4) / 2]) + rect(11.6, 14, center: [18.5, 7]) + rect(8.4, 7.5, center: [20.1, -5.25]) }
+  flansch = extrude(flansch_plan, 45)
+  // why: kein Spalt, der Halter ist ein Stueck. Die Schrauben ziehen den Motor gegen das Gummi am Bodenblech
+  sketch loch_plan on xy(20) { l = repeat(circle(d: 3.3), at: [[-64, -23.5], [-33, -23.5], [-64, 18.5], [-33, 18.5]]) }
+  loch = cut(loch_plan, depth: 40)
+  // why: Stirnseite, zwei M3 x 5 halten das Getriebe gegen Verdrehen und Verschieben (Lochabstand 17, Bund 7). Bogenlangloecher, der Motor laesst sich um 30 Grad drehen. Oben offen zum Einlegen
+  sketch vor_plan on yz(-25) { v = rect(33.4, 29.5, center: [0, -2.25], corner: [8, 8, 0, 0]) - circle(d: 25.3) - rect(25.3, 14, center: [0, 7]) + rect(11.8, 9.5, center: [-22.6, 8.75]) + rect(11.6, 13.5, center: [18.5, 6.75]) + rect(8.4, 7.5, center: [20.1, -5.25]) }
+  vor = extrude(vor_plan, 7.5)
+  sketch stirn_plan on yz(-21) { s = rect(33.4, 29.5, center: [0, -2.25], corner: [8, 8, 0, 0]) - circle(d: 8) - rect(8, 14, center: [0, 7]) }
+  stirn = extrude(stirn_plan, 3.5)
+  sketch m_plan on yz(-17.5) { m = repeat(circle(d: 3.6), at: [[7.36, -4.25], [7.7, -3.59], [7.99, -2.91], [8.21, -2.2], [8.37, -1.48], [8.47, -0.74], [8.5, 0.0], [8.47, 0.74], [8.37, 1.48], [8.21, 2.2], [7.99, 2.91], [7.7, 3.59], [7.36, 4.25], [-7.36, -4.25], [-7.7, -3.59], [-7.99, -2.91], [-8.21, -2.2], [-8.37, -1.48], [-8.47, -0.74], [-8.5, 0.0], [-8.47, 0.74], [-8.37, 1.48], [-8.21, 2.2], [-7.99, 2.91], [-7.7, 3.59], [-7.36, 4.25]]) }
+  stirnloch = cut(m_plan, depth: 4)
+  sketch mk_plan on yz(-17.5) { k = repeat(circle(d: 6.2), at: [[7.36, -4.25], [7.7, -3.59], [7.99, -2.91], [8.21, -2.2], [8.37, -1.48], [8.47, -0.74], [8.5, 0.0], [8.47, 0.74], [8.37, 1.48], [8.21, 2.2], [7.99, 2.91], [7.7, 3.59], [7.36, 4.25], [-7.36, -4.25], [-7.7, -3.59], [-7.99, -2.91], [-8.21, -2.2], [-8.37, -1.48], [-8.47, -0.74], [-8.5, 0.0], [-8.47, 0.74], [-8.37, 1.48], [-8.21, 2.2], [-7.99, 2.91], [-7.7, 3.59], [-7.36, 4.25]]) }
+  stirnkopf = cut(mk_plan, depth: 1.8)
+  // why: Tasche fuer den Kopf der Bodenschraube daneben, im Blech muss nichts gesenkt werden
+  sketch bk_plan on xy(14) { b = circle(d: 7, center: [-33, 26.5]) }
+  bodenkopf = cut(bk_plan, depth: 2.2)
+  frame print_bed = place(stirn.end, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

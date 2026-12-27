@@ -1,0 +1,20 @@
+partdown 2
+part "Servohalter Riegel" {
+  made by print(walls: 5, infill: 60)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  // Sitzt im Arm hinter den vorderen Pfosten, der Servo wird von vorn eingeschraubt
+  sketch plan on xz(73) {
+    form = rect(40, 79.6, center: [139.5, 96]) + rect(20, 16, center: [139.5, 135]) - rect(20.4, 41.2, center: [139.5, 112]) - repeat(circle(d: 3.2), at: [[134.5, 136.75], [144.5, 136.75], [134.5, 87.25], [144.5, 87.25]])
+  }
+  platte = extrude(plan, 6)
+  // Vier Fuesse schrauben in die Nuten der vier Laengstraeger
+  sketch fuss_plan on xy(56.2) { f = rect(12, 23, center: [125.5, -61.5]) + rect(12, 23, center: [153.5, -61.5]) - rect(4, 12.5, center: [120.3, -67]) - repeat(circle(d: 3.3), at: [[124, -55.5], [155, -55.5]]) }
+  fuesse = extrude(fuss_plan, 6)
+  sketch fuss_oben_plan on xy(129.8) { f = rect(9.6, 20, center: [124.3, -63]) + rect(9.6, 20, center: [154.7, -63]) - repeat(circle(d: 3.3), at: [[124, -60], [155, -60]]) }
+  fuesse_oben = extrude(fuss_oben_plan, 6)
+  frame print_bed = place(platte.end, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame servoachse = place(origin: [139.5, -96.3, 122], z: [0, 1, 0], x: [1, 0, 0])
+}

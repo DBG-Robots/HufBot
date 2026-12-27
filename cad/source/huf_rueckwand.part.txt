@@ -1,0 +1,12 @@
+partdown 2
+part "Rueckwand" {
+  made by print(walls: 5, infill: 40)
+  material "PETG"
+  color "#2b2d31"
+  // Trennt Box und Elektronik, ist der hintere Anschlag der Box und verbindet die vorderen Brueckentraeger. Ersetzt zwei Halteplatten und die Blechwand
+  sketch plan on xz(-80.8) { w = rect(201.6, 104, center: [0, 96], corner: 3) - rect(66, 40, center: [0, 131], corner: 3) }
+  wand = extrude(plan, 5.3)
+  schrauben = hole(wand.end, at: [[78, 75.5, 51], [94, 75.5, 51], [78, 75.5, 141], [94, 75.5, 141], [-78, 75.5, 51], [-94, 75.5, 51], [-78, 75.5, 141], [-94, 75.5, 141], [45, 75.5, 51], [-45, 75.5, 51], [0, 75.5, 51], [55, 75.5, 141], [-55, 75.5, 141]], d: 3.3, countersink_d: 6.4)
+  frame print_bed = place(wand.end, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

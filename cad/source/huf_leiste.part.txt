@@ -1,0 +1,73 @@
+partdown 2
+part "Hubleiste" {
+  made by print(walls: 5, infill: 50)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#1f6fd1"
+  // Gezeichnet in unterster Lage. Nur senkrechter Hub, der seitliche Abstand bleibt fest
+  // Gedruckt auf der Boxseite liegend. Alles waechst von dort nach aussen, deshalb ohne Stuetzen. Die Zunge ist ein eigenes Teil und wird von unten angeschraubt
+  // Tiefer Steg, 6,2 mm stark. Reicht bis vor den vorderen und hinter den hinteren Pfosten, dort sitzen die Rollen
+  sketch steg_plan on yz(101.8) {
+    // why: vorn unten frei fuer den Vorderradmotor, hinten unten fuer den Brueckentraeger
+    steg = polygon([[62, 8], [62, 47], [80.2, 47], [80.2, 66.8], [94.6, 66.8], [94.6, 110], [46, 110], [38, 90], [-9, 90], [-12.5, 100], [-42, 100], [-87, 62], [-87, 47], [-55, 47], [-50, 42], [-50, 8]], corner: [0, 3, 2, 3, 3, 3, 3, 4, 4, 3, 4, 3, 3, 3, 3, 0])
+    // why: das vordere Ende des Schlitzes haelt das Lager 12 Grad hinter dem hoechsten Punkt auf. Die Last drueckt es dagegen, der Servo darf stromlos sein
+    schlitz = slot(from: [-2.6, 74.78], to: [13.7, 74.78], width: 13.2)
+    form = steg - schlitz
+  }
+  steg = extrude(steg_plan, 6.2)
+  // why: unten 13 mm dick, dort sitzt die Zunge. Duenner verdreht sich die Leiste unter der Box um mehr als 1 mm
+  sketch dick_plan on yz(107) { d = polygon([[-49, 8], [58, 8], [58, 74], [26, 74], [22, 36], [-49, 36]], corner: [0, 0, 3, 3, 4, 3]) }
+  dick = extrude(dick_plan, 8)
+  // Boecke fuer die zwei unteren Rollen an der Innenseite der Pfosten
+  sketch bock_h_plan on xz(-69.7) { b = rect(11.6, 11, center: [111.8, 53], corner: [2, 2, 2, 2]) }
+  bock_h = extrude(bock_h_plan, 6.7)
+  sketch bock_v_plan on xz(71) { b = rect(11.6, 11, center: [111.8, 53], corner: [2, 2, 2, 2]) }
+  bock_v = extrude(bock_v_plan, 6.7)
+  // Drei Zapfen fuer die Rollen vor und hinter dem hinteren Pfosten, sie halten die Leiste gegen Nicken
+  sketch zapfen_plan on yz(107) { z = repeat(circle(d: 12.6), at: [[87.52, 73.5], [87.52, 103]]) + circle(d: 13.8, center: [64.48, 88]) }
+  zapfen = extrude(zapfen_plan, 10.6)
+  sketch bund_y_plan on yz(117) { z = repeat(circle(d: 6.5), at: [[87.52, 73.5], [87.52, 103], [64.48, 88]]) }
+  bund_y = extrude(bund_y_plan, 1.2)
+  // why: Abhebeschutz. Leer und bei Stoessen kippt die Leiste nur 0,3 mm nach aussen
+  sketch schutz_plan on yz(107) { s = rect(7, 10, center: [76, 93], corner: 1) + rect(7, 10, center: [-44.5, 88], corner: 1) }
+  schutz = extrude(schutz_plan, 11.7)
+  // Taschen fuer die unteren Rollen
+  sketch tasche_plan on yz(125) { t = rect(6, 15, center: [72.9, 53]) + rect(6, 15, center: [-80.9, 53]) }
+  tasche = cut(tasche_plan, depth: 19.6)
+  // Bunde, damit nur der Innenring der Lager anliegt
+  sketch bund_h_plan on xz(-70.3) { b = circle(d: 6.5, center: [112.48, 53]) }
+  bund_h = extrude(bund_h_plan, 1)
+  sketch bund_v_plan on xz(77) { b = circle(d: 6.5, center: [112.48, 53]) }
+  bund_v = extrude(bund_v_plan, 1.3)
+  sketch achs_h_plan on xz(-62) { a = circle(d: 4.2, center: [112.48, 53]) }
+  achse_h = cut(achs_h_plan, depth: 12)
+  sketch achs_v_plan on xz(79) { a = circle(d: 4.2, center: [112.48, 53]) }
+  achse_v = cut(achs_v_plan, depth: 9)
+  // why: vorn vor dem Pfosten ein Langloch, damit wird das Spiel nach vorn und hinten eingestellt
+  sketch zloch_plan on yz(125) { z = circle(d: 4.2, center: [87.52, 73.5]) + circle(d: 4.2, center: [87.52, 103]) + slot(from: [63.980000000000004, 88], to: [64.98, 88], width: 4.2) }
+  zloch = cut(zloch_plan, depth: 30)
+  // Taschen fuer die M4-Muttern, von der Boxseite eingelegt
+  sketch mutter_plan on yz(106.6) { m = polygon([[83.36, 73.5], [85.44, 69.9], [89.6, 69.9], [91.67999999999999, 73.5], [89.6, 77.1], [85.44, 77.1]]) + polygon([[83.36, 103], [85.44, 99.4], [89.6, 99.4], [91.67999999999999, 103], [89.6, 106.6], [85.44, 106.6]]) + polygon([[59.82000000000001, 88], [61.900000000000006, 84.4], [67.06, 84.4], [69.14, 88], [67.06, 91.6], [61.900000000000006, 91.6]]) }
+  muttern = cut(mutter_plan, depth: 10)
+  // Je zwei M3 halten die Rollenarme, Koepfe versenkt
+  sketch arm_plan on yz(125) { a = repeat(circle(d: 3.3), at: [[50.3, 103.5], [59, 103.5], [-18.3, 93.3], [-27, 93.3]]) }
+  arm = cut(arm_plan, depth: 30)
+  sketch senk_plan on yz(104) { s = repeat(circle(d: 6.2), at: [[50.3, 103.5], [59, 103.5], [-18.3, 93.3], [-27, 93.3]]) }
+  senk = cut(senk_plan, depth: 6)
+  // Vier M3 x 12 halten die Zunge, Muttern von aussen eingeschoben
+  sketch zs_plan on xy(20) { s = repeat(circle(d: 3.3), at: [[108.5, -40], [108.5, -10], [108.5, 20], [108.5, 50]]) }
+  zungenloch = cut(zs_plan, depth: 14)
+  sketch zm_plan on yz(116) { m = repeat(rect(5.8, 2.8), at: [[-40, 13.4], [-10, 13.4], [20, 13.4], [50, 13.4]]) }
+  zungenmutter = cut(zm_plan, depth: 10.7)
+  frame print_bed = place(steg.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame schlitz = place(origin: [108, 0, 74.78], z: [1, 0, 0], x: [0, 1, 0])
+  frame zunge = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame rolle_hu = place(origin: [112.48, 69.7, 53], z: [0, 1, 0], x: [1, 0, 0])
+  frame rolle_vu = place(origin: [112.48, -77.7, 53], z: [0, -1, 0], x: [1, 0, 0])
+  frame rolle_y0 = place(origin: [117.6, 87.52, 73.5], z: [1, 0, 0], x: [0, 1, 0])
+  frame rolle_y1 = place(origin: [117.6, 87.52, 103], z: [1, 0, 0], x: [0, 1, 0])
+  frame rolle_y2 = place(origin: [117.6, 64.48, 88], z: [1, 0, 0], x: [0, 1, 0])
+  frame arm_h = place(origin: [108, 69.7, 103.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_v = place(origin: [108, -37.7, 93.3], z: [0, 0, -1], x: [1, 0, 0])
+}

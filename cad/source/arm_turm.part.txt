@@ -1,0 +1,15 @@
+partdown 2
+part "Armturm" {
+  made by print(walls: 4, infill: 25)
+  or made by machine, material "6061-T6"
+  material "PETG"
+  color "#2b2d31"
+  sketch teller_plan on xy { teller = circle(d: 76) }
+  teller = extrude(teller_plan, 10)
+  // Schmaler Kern traegt die Schulterachse
+  sketch kern_plan on yz { kern = slot(from: [0, 31], to: [0, 52], width: 42) + rect(42, 23, center: [0, 20.5]) }
+  kern = extrude(kern_plan, 32, both: true)
+  frame print_bed = place(teller.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame schulter = place(origin: [0, 0, 52], z: [1, 0, 0], x: [0, 1, 0])
+}

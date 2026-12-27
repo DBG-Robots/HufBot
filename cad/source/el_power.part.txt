@@ -1,0 +1,19 @@
+partdown 2
+part "Power-Management" {
+  bought
+  mass 30 g
+  color "#a8542b"
+  // Lage und Aussenmasse aus dem Referenzroboter TinyBot, Einzelteile vereinfacht
+  sketch platte_plan on xy(57.4) { platte = rect(43, 56, center: [83.5, 47.1], corner: 2) }
+  platte = extrude(platte_plan, 1.6)
+  sketch unten_plan on xy(53.3) { u = repeat(rect(5, 2.5), at: [[72, 35], [72, 58], [95, 35], [95, 58]]) }
+  unten = extrude(unten_plan, 4.5)
+  sketch oben_plan on xy(58.8) { o = repeat(rect(5, 2.5), at: [[70, 30], [70, 64]]) }
+  oben = extrude(oben_plan, 11.3)
+  sketch leistung_plan on xy(55.9) { l = rect(20, 6.7, center: [94.9, 52.5]) }
+  leistung = extrude(leistung_plan, 12.9)
+  color unten "#55585e"
+  color oben "#55585e"
+  color leistung "#e8e4d4"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

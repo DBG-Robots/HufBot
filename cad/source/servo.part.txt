@@ -1,0 +1,11 @@
+partdown 2
+part "STS-Servo" {
+  bought
+  designation "Feetech STS3215, 12 V"
+  mass 55 g
+  color "#565b63"
+  // Ursprung = Mitte der Abtriebsseite, Koerper zeigt nach +Z
+  sketch plan on xy { koerper = rect(24.7, 45.2, corner: 2) }
+  koerper = extrude(plan, 35)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

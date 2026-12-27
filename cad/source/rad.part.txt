@@ -1,0 +1,24 @@
+partdown 2
+part "Mecanum-Rad 60 mm" {
+  bought
+  designation "Mecanum 60 mm"
+  material "PA12"
+  color "#c9ccd1"
+  param hand: ratio = 1 in -1..1 "Links oder rechts"
+  // Nabe zwischen den Seitenscheiben
+  sketch nabe_plan on yz { nabe = circle(d: 30) - circle(d: 12) }
+  nabe = extrude(nabe_plan, 32, both: true)
+  // Seitenscheiben halten die Rollen
+  sketch scheibe_plan on yz(12) { scheibe = circle(d: 50) - circle(d: 12) }
+  scheibe = extrude(scheibe_plan, 4)
+  scheibe_innen = mirror(scheibe, across: yz)
+  // Tonnenrolle unter 45 Grad
+  frame rolle_sitz = place(origin: [0, 0, -23], z: [0, 0, -1], x: [0.7071, 0.7071 * hand, 0])
+  sketch rolle_plan on rolle_sitz { halb = path([-18, 0], line([18, 0]), line([18, 3.5]), arc([-18, 3.5], through: [0, 6.8])) }
+  rolle = revolve(rolle_plan, axis: x)
+  rollen = spin(rolle, count: 8, about: x)
+  color rolle "#5a5e64"
+  color rollen "#5a5e64"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame achse = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
