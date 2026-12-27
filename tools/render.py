@@ -178,7 +178,7 @@ def details(parts):
     half = [p for p in parts if re.match(side, p[0]) and p[1][:, 0].min() > 90 and p[1][:, 0].max() < 162
             and p[1][:, 1].min() > -90 and p[1][:, 1].max() < 100 and p[1][:, 2].max() < 150]
     labelled(Scene(half), half, 258, 14, [
-        ('Lift rail', r'^Hubleiste', (0, 55, -5)), ('Lift servo', r'^Standard-Servo', (0, 0, 22)),
+        ('Lift rail', r'^Hubleiste', (0, -14, -40)), ('Lift servo', r'^Standard-Servo', (0, 0, 22)),
         ('Lever', r'^Exzenter', (0, 0, -12)),
         ('Pin with ball bearing', r'^Zapfen'), ('Tongue', r'^Zunge$', (0, 30, 0)), ('Guide rollers', r'^Rolle: Kugellager 624, M4 x 20$')],
         picture=ghost(half, r'^Hubleiste', (258, 14, *fit(Scene(half), 258, 14, (1400, 1000))), (1400, 1000)),

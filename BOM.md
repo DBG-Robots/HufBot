@@ -49,6 +49,8 @@ Same data for calculations: [BOM.csv](BOM.csv). Printed parts and their settings
 | Raspberry Pi 5 | 1 |  |  |  |
 | RPLIDAR C1 | 2 |  |  |  |
 | Emergency stop, 19 mm, latching, normally closed | 1 |  |  |  |
+| PWM servo driver | 1 |  | lift and latch servos |  |
+| 5 to 6 V supply for the servos | 1 |  | sized for the stall current |  |
 | Relay or contactor with flyback diode | 1 |  | rated for the motor stall current |  |
 | Blade fuse with holder | 1 |  |  |  |
 | Toggle switch, cutout 12 × 29.2 mm | 1 |  |  |  |
