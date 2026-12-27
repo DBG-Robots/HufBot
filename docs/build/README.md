@@ -3,7 +3,7 @@
 ## Before you start
 
 1. Print the parts in [cad/](../../cad/README.md). Print one motor holder first and check the fit.
-2. Order the sheet metal and check it with a set square: three bends of 90°.
+2. Check the bent hood with a set square: three bends of 90°.
 3. Insert the square nuts into the grooves before closing a profile end. The green and red points in the [hole map](../bilder/hole-map.png) show where.
 
 ## Order of assembly

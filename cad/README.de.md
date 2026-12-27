@@ -13,4 +13,4 @@ Druckeinstellungen je Teil: [Tabelle](README.md#print-settings).
 
 ## Bleche
 
-Aluminium 5052, 2 mm, unbehandelt. Beide Teile als STEP bestellen und die [Biegezeichnung](fertigung/HufBot_Biegezeichnung.pdf) beilegen. Die abgewickelten DXF dienen nur zur Ansicht. Vor der Bestellung die [Schablone](fertigung/HufBot_Schablone_1zu1_A4.pdf) mit 100 % drucken, den 100-mm-Maßstab nachmessen und Schalter und Buchsen dagegenhalten.
+Aluminium 5052, 2 mm, unbehandelt. Gefertigt wird aus den STEP-Dateien und der [Biegezeichnung](fertigung/HufBot_Biegezeichnung.pdf). Die abgewickelten DXF dienen nur zur Ansicht. Um andere Schalter und Buchsen zu prüfen, die [Schablone](fertigung/HufBot_Schablone_1zu1_A4.pdf) mit 100 % drucken und den 100-mm-Maßstab nachmessen.

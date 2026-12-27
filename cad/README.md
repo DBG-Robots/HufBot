@@ -67,7 +67,7 @@ File names are German: Haube = hood, Bodenblech = floor plate, Hubleiste = lift 
 
 ## Sheet metal
 
-Aluminium 5052, 2 mm, mill finish. Order the two parts from the STEP files and attach the [bend drawing](fertigung/HufBot_Biegezeichnung.pdf). The service unfolds the hood itself; the flat DXF files are for reference.
+Aluminium 5052, 2 mm, mill finish. Both parts are made from the STEP files and the [bend drawing](fertigung/HufBot_Biegezeichnung.pdf). The sheet metal service unfolds the hood itself; the flat DXF files are for reference.
 
 | Part | Size | Bends |
 |---|---|---|
@@ -76,4 +76,4 @@ Aluminium 5052, 2 mm, mill finish. Order the two parts from the STEP files and a
 
 Laser marking on both side flanges: [left](fertigung/HufBot_Lasermarkierung_links.dxf), [right](fertigung/HufBot_Lasermarkierung_rechts.dxf), each seen from outside. The lettering uses the Cinzel typeface (SIL Open Font License).
 
-Before ordering, print the [template](fertigung/HufBot_Schablone_1zu1_A4.pdf) at 100 %, check its 100 mm scale bar and hold your switches and connectors against it.
+To check other switches and connectors against the cutouts, print the [template](fertigung/HufBot_Schablone_1zu1_A4.pdf) at 100 % and check its 100 mm scale bar.
