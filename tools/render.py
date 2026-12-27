@@ -292,7 +292,8 @@ def assembly(parts):
                 break
     missing = [p[0] for p in parts if p[0] not in step_of and not p[0].startswith('Referenzbox')]
     if missing:
-        sys.exit(f'Parts without an assembly step: {missing}')
+        print('Parts without an assembly step, shown in the last one:', missing)
+        step_of.update(dict.fromkeys(missing, STEPS[-1][0]))
     order = list(dict.fromkeys(step for step, _, _ in STEPS))
     everything = Scene([p for p in parts if p[0] in step_of])
     view = fit(everything, 35, 35, (1200, 900))
