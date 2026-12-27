@@ -1,0 +1,51 @@
+name: Pictures and print files for a release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag with the STEP assembly
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tools/requirements.txt
+      - name: Attach print and sheet metal files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          zip -qrj "$RUNNER_TEMP/HufBot-Print.zip" cad/print
+          zip -qrj "$RUNNER_TEMP/HufBot-SheetMetal.zip" cad/fertigung
+          gh release upload "$TAG" "$RUNNER_TEMP/HufBot-Print.zip" "$RUNNER_TEMP/HufBot-SheetMetal.zip" --clobber
+      - name: Render pictures and animations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          gh release download "$TAG" --dir "$RUNNER_TEMP/step" --pattern 'HufBot*.step'
+          python3 tools/render.py "$RUNNER_TEMP"/step/HufBot*.step
+      - name: Commit changed pictures
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          NAME: Merlin2LmmL
+          EMAIL: ortnermerlin@gmail.com
+        run: |
+          git config user.name "$NAME"
+          git config user.email "$EMAIL"
+          git add docs/bilder
+          git diff --cached --quiet || git commit -m "Pictures for $TAG"
+          git push

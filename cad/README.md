@@ -4,7 +4,7 @@
 
 | Path | Contents |
 |---|---|
-| [HufBot.step](HufBot.step) | complete assembly |
+| [latest release](https://github.com/DBG-Robots/HufBot/releases/latest) | complete assembly (STEP), print files and sheet metal files as downloads |
 | [print/](print) | STL files in print orientation, quantity in the file name |
 | [fertigung/](fertigung) | sheet metal: STEP, flat DXF, laser marking, bend drawing, 1:1 paper template |
 | [source/](source) | parametric part and assembly sources of the model |

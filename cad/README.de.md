@@ -4,7 +4,7 @@
 
 | Pfad | Inhalt |
 |---|---|
-| [HufBot.step](HufBot.step) | komplette Baugruppe |
+| [aktuelles Release](https://github.com/DBG-Robots/HufBot/releases/latest) | komplette Baugruppe (STEP), Druck- und Blechdateien zum Herunterladen |
 | [print/](print) | STL-Dateien in Drucklage, Stückzahl im Dateinamen |
 | [fertigung/](fertigung) | Bleche: STEP, abgewickelte DXF, Lasermarkierung, Biegezeichnung, Schablone 1:1 |
 | [source/](source) | parametrische Teile- und Baugruppenquellen des Modells |

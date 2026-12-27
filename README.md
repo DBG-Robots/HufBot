@@ -20,6 +20,13 @@ A U-shaped mecanum robot that drives around a Eurobox, picks it up by its collar
 
 Values come from the CAD model and calculations.
 
+## Animations
+
+| ![Lift](docs/bilder/lift.gif) | ![Turntable](docs/bilder/turntable.gif) |
+|---|---|
+
+Download the assembly, print files and sheet metal files from the [latest release](https://github.com/DBG-Robots/HufBot/releases/latest).
+
 ## Why a horseshoe
 
 Picking a box up from a rack needs a rack at every station. HufBot drives around a box standing on the floor, slides two tongues under its collar and lifts. The box sits inside the footprint, between the wheels, and keeps the centre of mass low.
@@ -41,6 +48,15 @@ Picking a box up from a rack needs a rack at every station. HufBot drives around
 | [docs/](docs/README.md) | module pages, build instructions, wiring, results, lessons |
 | [cad/](cad/README.md) | print files, sheet metal files, assembly, sources |
 | [BOM.md](BOM.md) | bill of materials ([CSV](BOM.csv)) |
+| [tools/](tools) | picture and animation renderer, release script |
+
+## Releases
+
+```bash
+tools/release.sh v1.0 path/to/HufBot.step
+```
+
+Publishing a release attaches the print and sheet metal files and renders all pictures and animations in `docs/bilder/` from the STEP assembly.
 
 ## Safety
 

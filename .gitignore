@@ -1,1 +1,3 @@
 __pycache__/
+*.step
+!cad/fertigung/*.step

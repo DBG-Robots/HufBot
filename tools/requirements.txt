@@ -1,0 +1,6 @@
+cascadio
+trimesh
+embreex
+numpy
+networkx
+pillow
