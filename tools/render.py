@@ -268,6 +268,41 @@ def gif(frames, path, duration):
     quantized[0].save(path, save_all=True, append_images=quantized[1:], duration=duration, loop=0)
 
 
+STEPS = [  # one picture per step of docs/build; the first matching step takes a part
+    ('side-modules', r'^(MakerBeam|L-Winkel)', lambda x, y, z: abs(x) > 100),
+    ('bridge', r'^(MakerBeam|L-Winkel|Rueckwand)', None),
+    ('drive', r'^(Motorhalter|Getriebemotor|Motorgummi|Mecanum)', None),
+    ('lift', r'^(Hubservohalter|Exzenter|Zapfen|Rollenarm|Rolle:|Hubleiste|Zunge)', None),
+    ('lift', r'^(Standard-Servo|Metallhorn)', lambda x, y, z: y > -40),
+    ('latches', r'^(Einfuehrnase|Servohalter Riegel|Riegel|Standard-Servo|Metallhorn)', None),
+    ('electronics', r'^(Bodenblech|Raspberry|Adapter HAT|Motorplatine|Power-Management|Zusatz|Akkubank|Akku )', None),
+    ('hood', r'^(Haube|Distanz|Rippe|Akkuklappe)', None),
+    ('top', r'^(RPLIDAR|Unterlegplatte|Not-Aus|Kippschalter|Arm|Unterarm|Oberarm|STS|Greifer|Handgelenk|Hand)', None),
+]
+
+
+def assembly(parts):
+    """Cumulative pictures of the assembly; new parts in colour, earlier ones pale."""
+    step_of = {}
+    for name, v, _, _ in parts:
+        x, y, z = (v.min(0) + v.max(0)) / 2
+        for step, pattern, where in STEPS:
+            if re.match(pattern, name) and (where is None or where(x, y, z)):
+                step_of[name] = step
+                break
+    missing = [p[0] for p in parts if p[0] not in step_of and not p[0].startswith('Referenzbox')]
+    if missing:
+        sys.exit(f'Parts without an assembly step: {missing}')
+    order = list(dict.fromkeys(step for step, _, _ in STEPS))
+    everything = Scene([p for p in parts if p[0] in step_of])
+    view = fit(everything, 35, 35, (1200, 900))
+    low = fit(Scene(without([p for p in parts if p[0] in step_of], ARM)), 35, 35, (1200, 900))
+    for number, step in enumerate(order, 1):
+        shown = [(n, v, f, c if step_of[n] == step else 0.55 * c.mean() + 0.45 + 0 * c) for n, v, f, c in parts
+                 if n in step_of and order.index(step_of[n]) < number]
+        Scene(shown).render(35, 35, *(view if step == order[-1] else low), (1200, 900)).save(OUT / f'step-{number}.png')
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -294,6 +329,7 @@ def main():
     gif(frames + frames[::-1], OUT / 'lift.gif', [600] + [60] * 14 + [900] + [60] * 14 + [600, 60])
 
     details(parts)
+    assembly(parts)
 
 
 if __name__ == '__main__':

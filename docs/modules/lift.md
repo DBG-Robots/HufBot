@@ -21,6 +21,22 @@ Each rail has its own MG996R. A printed lever on a metal servo horn moves a bear
 | Tongue overlap under the collar | 6.4 mm per side |
 | Floor clearance of the tongue | 4 mm |
 
+## Servo torque
+
+The lever with radius $r = 13$ mm moves a pin in a horizontal slot, so only the vertical component reaches the rail. With $\varphi$ measured from the highest point:
+
+$$z(\varphi) = r\cos\varphi \qquad \tau(\varphi) = F\,\left|\frac{dz}{d\varphi}\right| = F\,r\,|\sin\varphi|$$
+
+The stroke from $\varphi = -160^\circ$ to $12^\circ$ is $r(\cos 12^\circ - \cos 160^\circ) \approx 25$ mm. The torque peaks at $|\varphi| = 90^\circ$ with $\tau_\mathrm{max} = F r$.
+
+A box of mass $m$ shared by both sides, plus a rail of mass $m_r$, gives $F = (m/2 + m_r)\,g$. With $m = 2$ kg and $m_r = 0.1$ kg:
+
+$$F = 1.1 \cdot 9.81 = 10.8\ \mathrm{N} \qquad \tau_\mathrm{max} = 10.8 \cdot 0.013 = 0.14\ \mathrm{Nm} = 1.4\ \mathrm{kg\,cm}$$
+
+The MG996R is rated for a stall torque of about 9.4 kg cm at 4.8 V, a factor of 6.5 above this. Rolling friction of the bearings and uneven load between the sides are not included.
+
+At the top the lever rests $12^\circ$ past dead centre. The load then pushes it against the end of the slot with $\tau = F r \sin 12^\circ \approx 0.03$ Nm, so the box stays up without relying on the servo.
+
 ## Adjustment
 
 The roller arms have 1 mm slots to set each rail straight. A slot in front of the front post sets the play in the driving direction. The rear and front bearings lock the rail against pitching, and a lift-off stop limits outward tipping to 0.3 mm.

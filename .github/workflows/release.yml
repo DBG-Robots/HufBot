@@ -38,6 +38,13 @@ jobs:
         run: |
           gh release download "$TAG" --dir "$RUNNER_TEMP/step" --pattern 'HufBot*.step'
           python3 tools/render.py "$RUNNER_TEMP"/step/HufBot*.step
+      - name: Attach the pictures to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          python3 tools/media.py "$RUNNER_TEMP/HufBot-Media.zip"
+          gh release upload "$TAG" "$RUNNER_TEMP/HufBot-Media.zip" --clobber
       - name: Commit changed pictures
         env:
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
