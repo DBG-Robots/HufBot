@@ -318,7 +318,9 @@ def main():
     size = (640, 540)
     radius = np.linalg.norm((robot.hi - robot.lo)[:2])
     centre = (robot.lo + robot.hi) / 2
-    gif([robot.render(a, 25, centre, radius * 1.05, size) for a in range(0, 360, 6)], OUT / 'turntable.gif', 80)
+    # the turning footprint also needs room above and below
+    low = centre - [0, 0, radius * 0.04]
+    gif([robot.render(a, 25, low, radius * 1.34, size) for a in range(0, 360, 6)], OUT / 'turntable.gif', 80)
 
     # the arm would hide the lift
     base = [p for p in parts if not re.match(r'^(Arm|Unterarm|Oberarm|STS|Greifer|Handgelenk|Hand)', p[0])]
