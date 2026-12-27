@@ -1,5 +1,7 @@
 # Electronics and wiring
 
+![Position of the electronics, boards pulled apart](bilder/electronics.png)
+
 ## Boards
 
 | Board | Task |

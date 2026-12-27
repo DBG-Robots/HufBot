@@ -27,6 +27,14 @@ Values come from the CAD model and calculations.
 
 Download the assembly, print files and sheet metal files from the [latest release](https://github.com/DBG-Robots/HufBot/releases/latest).
 
+## Inside
+
+| Lift | Latches |
+|---|---|
+| ![Lift mechanism](docs/bilder/lift-mechanism.gif) | ![Latches](docs/bilder/latches.gif) |
+
+![Electronics](docs/bilder/electronics.png)
+
 ## Why a horseshoe
 
 Picking a box up from a rack needs a rack at every station. HufBot drives around a box standing on the floor, slides two tongues under its collar and lifts. The box sits inside the footprint, between the wheels, and keeps the centre of mass low.

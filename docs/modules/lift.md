@@ -8,6 +8,10 @@ Two lift rails, one in each arm, move straight up and down beside the box. Each 
 
 ## Drive
 
+![Lever, pin and lift rail](../bilder/lift-mechanism.gif)
+
+![Parts of one lift side, rail shown see-through](../bilder/lift-parts.png)
+
 Each rail has its own MG996R. A printed lever on a metal servo horn moves a bearing in a slot of the rail. At the top the bearing rests at the end of the slot, 12° past the highest point of the lever, so the weight holds the position. The two servos turn in opposite directions and are commanded together.
 
 | Quantity | Value |

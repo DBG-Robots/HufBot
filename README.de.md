@@ -27,6 +27,14 @@ Die Werte stammen aus CAD-Modell und Rechnung.
 
 Baugruppe, Druck- und Blechdateien gibt es im [aktuellen Release](https://github.com/DBG-Robots/HufBot/releases/latest).
 
+## Innenleben
+
+| Hub | Riegel |
+|---|---|
+| ![Hubmechanik](docs/bilder/lift-mechanism.gif) | ![Riegel](docs/bilder/latches.gif) |
+
+![Elektronik](docs/bilder/electronics.png)
+
 ## Warum ein Hufeisen
 
 Wer Boxen aus einem Gestell holt, braucht an jeder Station ein Gestell. HufBot fährt um die Box auf dem Boden herum, schiebt zwei Zungen unter den Kragen und hebt an. Die Box liegt innerhalb der Grundfläche zwischen den Rädern, der Schwerpunkt bleibt niedrig.
