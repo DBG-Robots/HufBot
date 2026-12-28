@@ -22,18 +22,9 @@ Die Werte stammen aus CAD-Modell und Rechnung.
 
 ## Animationen
 
-| ![Lift](docs/bilder/lift.gif) | ![Turntable](docs/bilder/turntable.gif) |
-|---|---|
+![Turntable](docs/bilder/turntable.gif)
 
 Baugruppe, Druck- und Blechdateien gibt es im [aktuellen Release](https://github.com/DBG-Robots/HufBot/releases/latest).
-
-## Innenleben
-
-| Hub | Riegel |
-|---|---|
-| ![Hubmechanik](docs/bilder/lift-mechanism.gif) | ![Riegel](docs/bilder/latches.gif) |
-
-![Elektronik](docs/bilder/electronics.png)
 
 ## Warum ein Hufeisen
 

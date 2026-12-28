@@ -22,18 +22,9 @@ Values come from the CAD model and calculations.
 
 ## Animations
 
-| ![Lift](docs/bilder/lift.gif) | ![Turntable](docs/bilder/turntable.gif) |
-|---|---|
+![Turntable](docs/bilder/turntable.gif)
 
 Download the assembly, print files and sheet metal files from the [latest release](https://github.com/DBG-Robots/HufBot/releases/latest).
-
-## Inside
-
-| Lift | Latches |
-|---|---|
-| ![Lift mechanism](docs/bilder/lift-mechanism.gif) | ![Latches](docs/bilder/latches.gif) |
-
-![Electronics](docs/bilder/electronics.png)
 
 ## Why a horseshoe
 

@@ -2,6 +2,8 @@
 
 ![Seen from below](../bilder/underside.png)
 
+![Lift moving the box](../bilder/lift.gif)
+
 ## Principle
 
 Two lift rails, one in each arm, move straight up and down beside the box. Each carries a tongue that reaches under the collar of the Eurobox. The rails run on 624 ball bearings along MakerBeam posts, so no linear rails or shafts are needed.
