@@ -27,6 +27,6 @@ There are no countersinks or threads in the sheets. Where a screw head would be 
 
 ![Hole map](../bilder/hole-map.png)
 
-The sheets carry 48 reserve holes for later additions: mounting points over a profile groove (insert the nut first) and a grid where the nut is reachable from behind. Cable holes take 16 mm grommets, the one under the arm 22 mm.
+The sheets carry 48 reserve holes for later additions: mounting points over a profile groove (insert the nut first) and a grid where the nut is reachable from behind. Cables are secured with zip ties or printed clips.
 
 New printed holders can use these holes, so later parts need no new sheet metal.

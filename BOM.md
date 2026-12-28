@@ -49,9 +49,6 @@ Same data for calculations: [BOM.csv](BOM.csv). Printed parts and their settings
 | Raspberry Pi 5 | 1 |  |  |  |
 | RPLIDAR C1 | 2 |  |  |  |
 | Emergency stop, 19 mm, latching, normally closed | 1 |  |  |  |
-| PWM servo driver | 1 |  | lift and latch servos |  |
-| 5 to 6 V supply for the servos | 1 |  | sized for the stall current |  |
-| Relay or contactor with flyback diode | 1 |  | rated for the motor stall current |  |
 | Blade fuse with holder | 1 |  |  |  |
 | Toggle switch, cutout 12 × 29.2 mm | 1 |  |  |  |
 | Status LED, 6 mm | 1 |  |  |  |
@@ -65,7 +62,6 @@ Same data for calculations: [BOM.csv](BOM.csv). Printed parts and their settings
 | M4 screw | 2 |  | lift pins |  |
 | M2.5 × 8 | 8 |  | LiDARs |  |
 | M3 screws and MakerBeam square nuts | as needed |  |  |  |
-| Cable grommets, 16 mm and 22 mm | as needed |  |  |  |
 
 ### Material and box
 
@@ -85,6 +81,7 @@ Same data for calculations: [BOM.csv](BOM.csv). Printed parts and their settings
 | Kinematics Kit: 2-channel motor controller | 2 |
 | Kinematics Kit: power management board | 1 |
 | Kinematics Kit: DCDC shield | 1 |
+| Extension Shield with servo outputs | 1 |
 | Battery | 1 |
 | Charging socket | 1 |
 | Cable set | 1 |
